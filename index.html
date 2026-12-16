@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameVault • Atividade de Fixação JavaScript - SENAI MG</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="app-container">
+
+    <header class="app-header">
+      <div class="header-tag">SENAI MG • ATIVIDADE DE FIXAÇÃO • AULAS 19 A 26</div>
+      <h1>🎮 GameVault • Minha Biblioteca de Jogos</h1>
+      <p class="subtitle">A Parte A roda no <strong>Console (F12)</strong>. A Parte B dá vida a esta tela.</p>
+    </header>
+
+    <!-- RESUMO (EXERCÍCIO 8) -->
+    <section class="resumo-grid">
+      <div class="resumo-card">
+        <span>Jogos na biblioteca</span>
+        <strong id="total-jogos">0</strong>
+      </div>
+      <div class="resumo-card">
+        <span>Horas jogadas</span>
+        <strong id="total-horas">0h</strong>
+      </div>
+      <div class="resumo-card">
+        <span>Nota média</span>
+        <strong id="media-notas">0.0</strong>
+      </div>
+    </section>
+
+    <!-- FORMULÁRIO (EXERCÍCIO 9) -->
+    <section class="card-base">
+      <h2>➕ Adicionar Jogo</h2>
+      <form id="form-jogo" class="form-grid" novalidate>
+        <input id="input-titulo" class="input-field" type="text" placeholder="Título do jogo">
+        <input id="input-genero" class="input-field" type="text" placeholder="Gênero (ex: RPG)">
+        <input id="input-horas" class="input-field" type="number" placeholder="Horas jogadas">
+        <input id="input-nota" class="input-field" type="number" step="0.1" placeholder="Nota (0 a 10)">
+        <button type="submit" class="btn-primary">Adicionar</button>
+      </form>
+      <p id="mensagem-form" class="mensagem"></p>
+    </section>
+
+    <!-- BUSCA + LISTA (EXERCÍCIOS 8, 10 E 11) -->
+    <section class="card-base">
+      <div class="lista-topo">
+        <h2>📚 Biblioteca</h2>
+        <input id="input-busca" class="input-field busca" type="text" placeholder="🔎 Buscar por título...">
+      </div>
+      <ul id="lista-jogos" class="lista-jogos"></ul>
+    </section>
+
+    <footer class="app-footer">
+      <p>Desenvolvimento Front-End • Atividade de Fixação (15/12/2026)</p>
+      <p class="muted">SENAI Minas Gerais • Curso Técnico em Programação para Internet</p>
+    </footer>
+
+  </div>
+</body>
+</html>
