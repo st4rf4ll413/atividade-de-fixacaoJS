@@ -111,10 +111,10 @@ const tituloFiltrado = jogosFiltrados.map(jogo => jogo?.titulo.toUpperCase());
 console.log(tituloFiltrado)
 
 // A.3:
-const calcularTotalHoras = (lista) => {
+const calcularTotalHoras = (lista) => { 
   return lista.reduce((jogoAnterior, proximoJogo) => jogoAnterior + proximoJogo?.horas, 0);
 };  
-console.log(calcularTotalHoras(jogosIniciais));
+console.log(calcularTotalHoras(jogosFiltrados));
 // A.4:
 function buscarEstudio(lista, tituloBuscado) {
   const item = lista.find(titulo => titulo?.titulo === tituloBuscado);
@@ -143,7 +143,7 @@ console.log(registrarSessao(3, 3));
 
 // A.6:
 function calcularMediaNotas(...notas) {
-  return ((notas.reduce((notaAnterior, proximaNota) => notaAnterior + proximaNota, 0)) / notas.length).toFixed(1);
+  return (notas.reduce((notaAnterior, proximaNota) => notaAnterior + proximaNota, 0) / notas.length).toFixed(1);
 }
 console.log(calcularMediaNotas(9.5, 8.0, 7.5, 10))
 
@@ -197,3 +197,67 @@ simularBackupNuvem(jogosIniciais.length)
 // Escreva a resolução da Parte B abaixo:
 
 // B.1:
+let listaJogos = document.querySelector("#lista-jogos");
+const totalJogos = document.querySelector("#total-jogos")
+const totalHoras = document.querySelector("#total-horas")
+const mediaNotas = document.querySelector("#media-notas")
+const calcularMediaNotasJogos = (listaJogos) => {
+  return (listaJogos.reduce((jogoAnterior, proximoJogo) => jogoAnterior + proximoJogo?.nota, 0) / listaJogos.length).toFixed(1);
+}; 
+const jogosGamevault = JSON.parse(localStorage.getItem("gamevault_jogos")) || jogosIniciais;
+let jogosLista = jogosGamevault
+renderizarBiblioteca(jogosGamevault);
+function renderizarBiblioteca(lista) {
+  listaJogos.innerHTML = ""
+  let jogos = lista.forEach(jogo => {
+    let li = document.createElement('li');
+    li.classList.add("jogo-item")
+    li.innerHTML = `<h3>Jogo: ${jogo?.titulo}</h3><p>Gênero:${jogo?.genero}</p><p>Horas:${jogo?.horas}</p><span class="nota${jogo?.nota >= 8.5 ?' alta' : ''}${jogo?.nota < 6 ?' baixa' : ''}">Nota: ${classificarNota(jogo?.nota)}`
+    listaJogos.appendChild(li)
+  });
+  totalJogos.textContent = jogosGamevault.length;
+  totalHoras.textContent = `${calcularTotalHoras(jogosGamevault)}h`;
+  mediaNotas.textContent = calcularMediaNotasJogos(jogosGamevault);
+};
+// B.2:
+const form = document.querySelector("#form-jogo"); 
+const inputTitulo = document.querySelector("#input-titulo");
+const inputGenero = document.querySelector("#input-genero")
+const inputHoras = document.querySelector("#input-horas")
+const inputNota = document.querySelector("#input-nota")
+const mensagemForm = document.querySelector("#mensagem-form");
+
+form.addEventListener("submit", () => {
+  event.preventDefault();
+  const tituloCadastrado = inputTitulo.value.trim()
+  const generoCadastrado = inputGenero.value.trim()
+  if (tituloCadastrado === "" || generoCadastrado === "" || inputHoras.value <= 0 || inputNota.value < 0 || inputNota.value > 10) {
+    mensagemForm.classList.add('erro')
+    mensagemForm.textContent = "Preencha todos os campos corretamente";
+    return;
+  }
+  const jogoCadastrado =   {
+    titulo: tituloCadastrado,
+    genero: generoCadastrado,
+    horas: parseFloat(inputHoras.value),
+    nota: parseFloat(inputNota.value)
+  }
+  if (jogosLista === []) {
+    jogosLista.push(JSON.parse(jogosIniciais))
+  }
+  jogosLista.push(jogoCadastrado);
+  const jogosSalvos = JSON.stringify(jogosLista);
+  localStorage.setItem("gamevault_jogos", jogosSalvos);
+  renderizarBiblioteca(jogosGamevault)
+  mensagemForm.classList.add('sucesso')
+  mensagemForm.textContent = "Jogo adicionado com sucesso!";
+  form.reset();
+})
+
+// B.3:
+const inputBusca = document.querySelector("#input-busca")
+inputBusca.addEventListener("input", (event) => {
+  const queryPesquisa = event.target.value;
+  const listaFiltrada = jogosGamevault.filter(jogo => jogo?.titulo.toLowerCase().includes(queryPesquisa.toLowerCase()))
+  renderizarBiblioteca(listaFiltrada)
+});
